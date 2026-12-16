@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spendly - Money Manager</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Spendly</span>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="#transactions" class="nav-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions
+            </a>
+
+            <a href="#budgets" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i> Budgets
+            </a>
+
+            <a href="#goals" class="nav-link">
+                <i class="fa-solid fa-bullseye"></i> Savings Goals
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="tip-card">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h4>Money Tip</h4>
+                <p>Save a little every day. Small steps create big results!</p>
+            </div>
+
+            <button id="themeToggle" class="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+                Toggle Theme
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your financial space ✨</p>
+            </div>
+
+            <div class="top-actions">
+                <span id="currentDate"></span>
+                <button class="add-btn" id="openTransaction">
+                    <i class="fa-solid fa-plus"></i> Add Transaction
+                </button>
+            </div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-grid">
+
+            <div class="summary-card balance-card">
+                <div class="card-top">
+                    <span>Total Balance</span>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h2 id="totalBalance">₹0.00</h2>
+                <p>Your current financial balance</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-top">
+                    <span>Total Income</span>
+                    <i class="fa-solid fa-arrow-trend-up income-icon"></i>
+                </div>
+                <h2 id="totalIncome">₹0.00</h2>
+                <p>Money received</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-top">
+                    <span>Total Expenses</span>
+                    <i class="fa-solid fa-arrow-trend-down expense-icon"></i>
+                </div>
+                <h2 id="totalExpense">₹0.00</h2>
+                <p>Money spent</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="card-top">
+                    <span>Monthly Savings</span>
+                    <i class="fa-solid fa-piggy-bank savings-icon"></i>
+                </div>
+                <h2 id="monthlySavings">₹0.00</h2>
+                <p>Income minus expenses this month</p>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section class="charts-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Spending Overview</h3>
+                        <p>Expense breakdown by category</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Income vs Expenses</h3>
+                        <p>Monthly financial comparison</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TRANSACTIONS -->
+        <section class="panel transaction-panel" id="transactions">
+
+            <div class="panel-heading transaction-heading">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Keep track of where your money goes</p>
+                </div>
+
+                <input type="text" id="searchInput" placeholder="Search transactions...">
+            </div>
+
+            <div class="filter-row">
+                <select id="filterType">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expenses</option>
+                </select>
+
+                <select id="filterCategory">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DESCRIPTION</th>
+                            <th>CATEGORY</th>
+                            <th>DATE</th>
+                            <th>TYPE</th>
+                            <th>AMOUNT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No transactions found. Add your first transaction!
+            </p>
+
+        </section>
+
+        <!-- BUDGETS -->
+        <section class="panel" id="budgets">
+            <div class="panel-heading">
+                <div>
+                    <h3>Monthly Budgets</h3>
+                    <p>Control your spending limits</p>
+                </div>
+            </div>
+
+            <form id="budgetForm" class="inline-form">
+                <select id="budgetCategory" required>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="number" id="budgetAmount" placeholder="Budget amount (₹)" min="1" step="0.01" required>
+
+                <button type="submit" class="add-btn">Set Budget</button>
+            </form>
+
+            <div id="budgetList" class="progress-list"></div>
+        </section>
+
+        <!-- SAVINGS GOALS -->
+        <section class="panel" id="goals">
+            <div class="panel-heading">
+                <div>
+                    <h3>Savings Goals 🎯</h3>
+                    <p>Turn your dreams into achievable targets</p>
+                </div>
+            </div>
+
+            <form id="goalForm" class="inline-form">
+                <input type="text" id="goalName" placeholder="Goal name" maxlength="40" required>
+
+                <input type="number" id="goalTarget" placeholder="Target amount (₹)" min="1" step="0.01" required>
+
+                <button type="submit" class="add-btn">Create Goal</button>
+            </form>
+
+            <div id="goalList" class="goal-grid"></div>
+        </section>
+
+        <footer>
+            Made with 💜 by Spendly | Manage money, live better.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- TRANSACTION MODAL -->
+<div class="modal" id="transactionModal">
+    <div class="modal-content">
+
+        <div class="modal-heading">
+            <h2>Add Transaction</h2>
+            <button id="closeModal" class="close-btn">&times;</button>
+        </div>
+
+        <form id="transactionForm">
+
+            <label>Description</label>
+            <input type="text" id="description" placeholder="e.g. Grocery shopping" maxlength="60" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+
+            <label>Transaction Type</label>
+            <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+
+            <label>Category</label>
+            <select id="category">
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Education">Education</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" id="transactionDate" required>
+
+            <button type="submit" class="add-btn submit-btn">Save Transaction</button>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
